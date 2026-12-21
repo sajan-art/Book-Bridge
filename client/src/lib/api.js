@@ -1,0 +1,62 @@
+const TOKEN_KEY = 'bookbridge_auth_token';
+
+export function getStoredToken() {
+  try {
+    return localStorage.getItem(TOKEN_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setStoredToken(token) {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export class ApiError extends Error {
+  constructor(message, status, code, details = null) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.details = details;
+  }
+}
+
+export async function apiRequest(path, { method = 'GET', body = undefined, isFormData = false } = {}) {
+  const token = getStoredToken();
+  const headers = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (body !== undefined && !isFormData) {
+    headers['Content-Type'] = 'application/json';
+  }
+
+  const res = await fetch(`/api${path}`, {
+    method,
+    headers,
+    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+  });
+
+  const text = await res.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = null;
+  }
+
+  if (!res.ok) {
+    const errObj = data?.error || {};
+    throw new ApiError(
+      errObj.message || `Request failed (${res.status})`,
+      res.status,
+      errObj.code || 'REQUEST_FAILED',
+      errObj.details || null
+    );
+  }
+
+  return data;
+}

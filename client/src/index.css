@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(64, 145, 108, 0.06), transparent 36%),
+      radial-gradient(circle at 90% 18%, rgba(27, 67, 50, 0.05), transparent 34%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .bb-card {
+    @apply bg-white rounded-2xl border border-cream-border/80 shadow-card;
+  }
+
+  .bb-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-forest-600 focus:outline-none focus:ring-2 focus:ring-forest/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .bb-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cream-border bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-all hover:border-forest/40 hover:bg-forest-50 focus:outline-none focus:ring-2 focus:ring-forest/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .bb-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition-all hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .bb-input {
+    @apply w-full rounded-xl border border-cream-border bg-cream/40 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle transition focus:border-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/15;
+  }
+
+  .bb-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-muted;
+  }
+}
