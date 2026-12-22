@@ -1,4 +1,11 @@
+
 const TOKEN_KEY = 'bookbridge_auth_token';
+
+// Use Render backend in production.
+// Use the Vite proxy automatically during local development.
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || ''
+).replace(/\/$/, '');
 
 export function getStoredToken() {
   try {
@@ -26,22 +33,40 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiRequest(path, { method = 'GET', body = undefined, isFormData = false } = {}) {
+export async function apiRequest(
+  path,
+  {
+    method = 'GET',
+    body = undefined,
+    isFormData = false,
+  } = {}
+) {
   const token = getStoredToken();
   const headers = {};
-  if (token) headers.Authorization = `Bearer ${token}`;
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   if (body !== undefined && !isFormData) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE_URL}/api${path}`, {
     method,
     headers,
-    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+    body:
+      body === undefined
+        ? undefined
+        : isFormData
+          ? body
+          : JSON.stringify(body),
   });
 
   const text = await res.text();
+
   let data = null;
+
   try {
     data = text ? JSON.parse(text) : null;
   } catch {
@@ -50,6 +75,7 @@ export async function apiRequest(path, { method = 'GET', body = undefined, isFor
 
   if (!res.ok) {
     const errObj = data?.error || {};
+
     throw new ApiError(
       errObj.message || `Request failed (${res.status})`,
       res.status,
