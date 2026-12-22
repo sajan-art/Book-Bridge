@@ -112,14 +112,11 @@ function AppShell() {
         </Routes>
       </main>
 
+      {/* Clean Footer */}
       <footer className="border-t border-cream-border/70 bg-cream/80 py-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-ink-subtle sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 text-xs text-ink-subtle sm:px-6 lg:px-8">
           <span className="font-semibold text-ink-muted">
             Book Bridge · Built by Genesis Labs
-          </span>
-
-          <span>
-            MongoDB-backed atomic reservations · Hashed single-use QR/OTP verification · Tansen, Palpa
           </span>
         </div>
       </footer>
