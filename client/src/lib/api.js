@@ -1,4 +1,3 @@
-
 const TOKEN_KEY = 'bookbridge_auth_token';
 
 // Use Render backend in production.
@@ -6,6 +5,23 @@ const TOKEN_KEY = 'bookbridge_auth_token';
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || ''
 ).replace(/\/$/, '');
+
+// Convert backend image paths into full URLs.
+export function getMediaUrl(path) {
+  if (!path) return '';
+
+  // Keep external URLs and local preview URLs unchanged.
+  if (
+    path.startsWith('http://') ||
+    path.startsWith('https://') ||
+    path.startsWith('data:') ||
+    path.startsWith('blob:')
+  ) {
+    return path;
+  }
+
+  return `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
 
 export function getStoredToken() {
   try {

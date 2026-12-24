@@ -1,3 +1,4 @@
+
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -10,7 +11,7 @@ import {
   AlertCircle,
   Send,
 } from 'lucide-react';
-import { apiRequest } from '../lib/api.js';
+import { apiRequest, getMediaUrl } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency, getInitials } from '../lib/format.js';
 import { BookStatusBadge, TransactionStatusBadge } from '../components/StatusBadge.jsx';
@@ -115,7 +116,7 @@ export function BookDetailPage() {
           <div className="relative aspect-[3/4] bg-forest-900">
             {book.coverImageUrl ? (
               <img
-                src={book.coverImageUrl}
+                src={getMediaUrl(book.coverImageUrl)}
                 alt={book.title}
                 className="h-full w-full object-cover object-top"
               />

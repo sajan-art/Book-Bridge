@@ -1,8 +1,10 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Clock, Shield, BookOpen, ArrowRight } from 'lucide-react';
 import { BookStatusBadge } from './StatusBadge.jsx';
 import { formatCurrency } from '../lib/format.js';
+import { getMediaUrl } from '../lib/api.js';
 
 export function BookCard({ book, footerActions = null }) {
   return (
@@ -10,7 +12,7 @@ export function BookCard({ book, footerActions = null }) {
       <Link to={`/books/${book._id}`} className="relative block aspect-[4/5] overflow-hidden bg-forest-900">
         {book.coverImageUrl ? (
           <img
-            src={book.coverImageUrl}
+            src={getMediaUrl(book.coverImageUrl)}
             alt={book.title}
             className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />

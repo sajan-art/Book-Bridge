@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -14,7 +15,7 @@ import {
   ExternalLink,
   Shield,
 } from 'lucide-react';
-import { apiRequest } from '../lib/api.js';
+import { apiRequest, getMediaUrl } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
   formatDate,
@@ -171,7 +172,7 @@ export function TransactionCard({ transaction: initialTx, role, onUpdated, defau
           <Link to={`/books/${book._id}`} className="shrink-0">
             {book.coverImageUrl ? (
               <img
-                src={book.coverImageUrl}
+                src={getMediaUrl(book.coverImageUrl)}
                 alt={book.title}
                 className="h-28 w-22 rounded-xl border border-cream-border object-cover sm:h-32 sm:w-24"
               />
